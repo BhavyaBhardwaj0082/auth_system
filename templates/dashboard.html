@@ -26,18 +26,30 @@
                         <td>{{ doc.id }}</td>
                         <td>{{ doc.filename }}</td>
                         <td>
+
+                            <!-- DOWNLOAD BUTTON -->
+                            <a href="{{ url_for('download', doc_id=doc.id) }}" 
+                               class="btn btn-primary">
+                                Download
+                            </a>
+
+                            <!-- DELETE BUTTON -->
                             <a href="{{ url_for('delete', doc_id=doc.id) }}" 
-                               class="btn btn-danger" 
+                               class="btn btn-danger"
                                onclick="return confirm('Are you sure you want to delete this document?')">
                                 Delete
                             </a>
+
                         </td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         {% else %}
-            <p>No documents uploaded yet. <a href="{{ url_for('upload') }}">Upload your first document</a></p>
+            <p>
+                No documents uploaded yet. 
+                <a href="{{ url_for('upload') }}">Upload your first document</a>
+            </p>
         {% endif %}
     </div>
 </div>
